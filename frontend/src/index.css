@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  body {
+    @apply bg-dark-900 text-slate-100 font-sans antialiased;
+    background: radial-gradient(ellipse at top left, #1a2040 0%, #0a0e1a 50%, #060810 100%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-dark-500 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-600; }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(15, 22, 41, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+  }
+
+  .glass-card-light {
+    background: rgba(28, 40, 71, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #6b8df5 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glowing button */
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200;
+    background: linear-gradient(135deg, #4f6ef0, #7c3aed);
+    box-shadow: 0 4px 20px rgba(79, 110, 240, 0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(79, 110, 240, 0.55);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200;
+    @apply border border-slate-600 text-slate-300 hover:border-primary-500 hover:text-primary-400;
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* Status badges */
+  .badge-present  { @apply px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-absent   { @apply px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/20 text-red-400 border border-red-500/30; }
+  .badge-late     { @apply px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30; }
+
+  /* Input */
+  .input-dark {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm text-slate-100 outline-none transition-all;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .input-dark:focus {
+    border-color: rgba(79, 110, 240, 0.6);
+    box-shadow: 0 0 0 3px rgba(79, 110, 240, 0.15);
+  }
+  .input-dark::placeholder { @apply text-slate-500; }
+
+  /* Nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer;
+    @apply text-slate-400 hover:text-slate-100;
+  }
+  .nav-item:hover  { background: rgba(255,255,255,0.06); }
+  .nav-item.active {
+    @apply text-primary-400;
+    background: rgba(79, 110, 240, 0.15);
+    border: 1px solid rgba(79, 110, 240, 0.25);
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-2;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider;
+    background: rgba(255,255,255,0.04);
+  }
+  .data-table td {
+    @apply px-4 py-3 text-slate-300;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .data-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  /* Loading shimmer */
+  .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+}

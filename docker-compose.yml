@@ -1,0 +1,82 @@
+version: '3.9'
+
+services:
+  # ── MongoDB ──────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: smart_attendance_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: smart_attendance
+    networks:
+      - app-network
+
+  # ── Backend (Node.js) ─────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart_attendance_backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      MONGO_URI: mongodb://mongodb:27017/smart_attendance
+      JWT_SECRET: ${JWT_SECRET:-change_this_secret_in_production}
+      AI_SERVICE_URL: http://ai-service:8000
+      FRONTEND_URL: http://localhost:5173
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+
+  # ── AI Service (Python FastAPI) ───────────────────────────────
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: smart_attendance_ai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      EMBEDDINGS_DIR: /app/data/embeddings
+      CHROMA_DB_DIR:  /app/data/chromadb
+      DOCUMENTS_DIR:  /app/data/documents
+    volumes:
+      - ai_data:/app/data
+    networks:
+      - app-network
+
+  # ── Frontend (React) ──────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+    container_name: smart_attendance_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  mongo_data:
+  ai_data:
+
+networks:
+  app-network:
+    driver: bridge
